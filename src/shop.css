@@ -1,0 +1,155 @@
+.catalog { border-top: 1px solid #ddd; padding-block: 48px 70px }
+.filters { display: flex; gap: 12px; align-items: center }
+.filters label { display: flex; align-items: center; position: relative; gap: 6px; padding: 0 14px; font-size: 15px; border: 1px solid #888; border-radius: 4px }
+.filters select { border: 0; appearance: none; height: 44px; padding-right: 28px; background: transparent; font-weight: 700; cursor: pointer; max-width: 200px; text-overflow: ellipsis }
+.filters svg { position: absolute; right: 12px; pointer-events: none }
+.product-grid { row-gap: 40px }
+.product { display: block; text-align: left; align-self: start; overflow-wrap: anywhere }
+.photo { overflow: hidden; background: #f6f6f6; border-radius: 4px; aspect-ratio: 1.08 }
+.photo img { object-fit: contain; height: 100%; width: 100%; transition: transform .6s var(--ease) }
+.product:hover img { transform: scale(1.045) }
+.product strong {
+  display: block;
+  margin: 16px 4px 7px;
+  font: 400 clamp(20px,1.6vw,31px)/1.22 var(--display);
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+}
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-weight: 600; font-size: 18px }
+.price del, .stock { font-size: .9em; font-weight: 500; color: #626262 }
+.stock { display: block; margin-top: 4px }
+.more { text-align: center; margin-top: 46px }
+.more button { min-width: 210px }
+.help { background: linear-gradient(90deg, #0002, #000b), #090909 url(/detail.webp) center 43% / cover; color: #fff }
+.help .wrap { padding-block: clamp(52px,5vw,100px); display: flex; justify-content: space-between; align-items: center; gap: 28px }
+.help h2 { font-size: clamp(48px,4.8vw,90px); line-height: 1.2; transform: skew(-13deg); margin-left: 5px; letter-spacing: .01em }
+.help p { margin-top: 8px; font-size: clamp(17px, 1.45vw, 26px); font-weight: 500 }
+.channels { display: flex; gap: 14px }
+.channels button { font-size: clamp(16px,1.22vw,23px); border: 1px solid currentColor; border-radius: 5px; padding: 15px 1.12em; font-weight: 650; transition: background .24s, color .24s; white-space: nowrap }
+.help .channels button:hover { background: white; color: black; border-color: white }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  position: fixed;
+  width: min(100%, 525px);
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  height: 100%;
+  max-height: 100%;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: none;
+  color: #121212;
+  animation: slide-in .45s var(--ease);
+}
+dialog::backdrop { background: #0009; backdrop-filter: blur(4px); animation: dim .3s }
+@keyframes slide-in { from { transform: translateX(100%) } }
+@keyframes dim { from { opacity: 0 } }
+.drawer { min-height: 100%; --pad: clamp(20px,4vw,34px) }
+.drawer-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px var(--pad);
+  border-bottom: 1px solid #ddd;
+}
+.drawer-top h2 { transform: skew(-11deg); font-size: 32px }
+.drawer-top .close { margin-left: auto }
+.drawer-body { padding: 26px var(--pad) 40px; animation: rise .38s var(--ease); overflow-wrap: anywhere }
+.drawer-body p { line-height: 1.6 }
+.drawer-body label, .drawer-body legend { display: block; font-weight: 700; margin: 20px 0 0 }
+.drawer-body :is(input,textarea,select) { display: block; width: 100%; border-radius: 4px; border: 1px solid #aaa; color: #141414; background: white; font-weight: 450; padding: 14px; margin-top: 9px; line-height: 1.45 }
+.drawer-body textarea { resize: vertical }
+.drawer-body .search-field { display: flex; align-items: center; gap: 9px; padding: 0 14px; border-radius: 5px; border: 1px solid #999; margin: 0 }
+.search-field:focus-within { border-color: #111; box-shadow: 0 0 0 1px #111 }
+.drawer-body .search-field input { padding-inline: 0; margin-top: 0; border: 0; outline: none; min-width: 0 }
+.results button, .bag-line {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  font-weight: 700;
+  padding-block: 16px;
+  gap: 16px;
+  border-bottom: 1px solid #ddd;
+  transition: color .2s;
+}
+.results button:hover { color: #dc0810 }
+.results button img, .bag-line img { width: 66px; height: 66px; border-radius: 4px; object-fit: contain; background: #f5f5f5 }
+.results button img[src$=".webp"]:not([src^="/products/"]), .bag-line img[src$=".webp"]:not([src^="/products/"]) { object-fit: cover }
+.results button span { flex: 1; min-width: 0 }
+.results button svg { width: 18px }
+.results small, .fine { display: block; margin-top: 4px; font-size: 14px; color: #626262; font-weight: 450 }
+.empty { margin-top: 12vh; display: grid; justify-items: center; gap: 20px }
+.empty p { font-weight: 650; font-size: 20px }
+.banner { width: 100%; border-radius: 5px; height: 210px; object-fit: cover; margin-bottom: 22px }
+.about .banner { object-position: 85% }
+.about p { margin-bottom: 18px }
+.solid, .outline { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px; font-weight: 750; border-radius: 4px; transition: background .25s }
+.solid { background: #e50813; color: #fff }
+.solid:hover { background: #bf0710 }
+.outline { border: 1px solid #111 }
+.outline:hover { background: #eee }
+.actions { display: grid; gap: 12px; margin: 22px 0 }
+button:disabled { opacity: .5; cursor: not-allowed }
+.hint { margin-block: 18px; font-size: 15px; color: #525252 }
+.hint a { text-decoration: underline; text-underline-offset: 3px; color: #151515 }
+.guide fieldset { padding: 0; margin: 24px 0 0; border: 0 }
+.guide legend { padding: 0 0 12px }
+.options { display: flex; gap: 8px; flex-wrap: wrap }
+.options button { padding: 10px 14px; border: 1px solid #aaa; border-radius: 4px; font-size: 15px; font-weight: 600 }
+.options button[aria-pressed=true], .contact [aria-pressed=true] { border-color: #151515; background:#151515; color: white }
+.options button:hover, .contact button[aria-pressed=false]:hover { border-color: var(--red) }
+.contact .channels { gap: 8px }
+.contact .channels button { font-size: 14px; padding: 14px 5px; flex: 1; gap: 7px }
+.contact .channels svg { width: 19px; height: 19px }
+details { padding: 22px 0; border-bottom: 1px solid #ddd }
+details:first-child { padding-top: 0 }
+summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-weight: 750; gap: 16px }
+summary::-webkit-details-marker { display: none }
+details p { margin-top: 14px; color: #4d4d4d }
+details svg { transition: transform .25s }
+details[open] svg { transform: rotate(45deg); color: var(--red) }
+details + .solid { margin-top: 32px }
+.bag-line { align-items: flex-start }
+.bag-line img { width: 83px; height: 83px }
+.bag-line .icon { margin-left: auto; flex: none; height: 26px; width: 24px }
+.bag-line > div { min-width: 0 }
+.stepper { display: flex; width: fit-content; align-items: center; gap: 8px; border: 1px solid #bbb; border-radius: 4px; margin-top: 9px }
+.stepper button { width: 35px; height: 34px }
+.stepper span { font-size: 15px; font-weight: 500 }
+.subtotal { display: flex; justify-content: space-between; font-weight: 750; padding-block: 22px; font-size: 18px }
+.product-detail h2 { font-size: 32px; line-height: 1.2; margin: 26px 0 10px }
+.product-detail .price { font-size: 21px }
+.product-detail .description { white-space: pre-line; margin-bottom: 20px }
+.gallery .photo { aspect-ratio: 1.28 }
+.thumbnails { display: flex; gap: 9px; overflow-x: auto; padding: 10px 0 }
+.thumbnails button { border: 2px solid #eee; width: 66px; height: 66px; flex-shrink: 0; border-radius: 4px; overflow: hidden }
+.thumbnails button[aria-pressed=true] { border-color: #222 }
+.thumbnails img { width: 100%; height: 100%; object-fit: contain }
+@media(max-width: 1020px) {
+  .help .wrap { align-items: flex-start; flex-direction: column }
+  .catalog .section-bar { align-items: flex-start; flex-direction: column }
+}
+@media(max-width: 660px) {
+  .catalog { padding: 30px 0 44px }
+  .filters { width: 100%; gap: 8px; margin-top: 10px }
+  .filters label { font-size: 0; gap: 0; width: 50%; padding-inline: 10px }
+  .filters select { font-size: 14px; max-width: 100%; width: 100% }
+  .product-grid { row-gap: 24px }
+  .product strong { margin-top: 12px; font-size: 18px }
+  .price { font-size: 15px }
+  .channels { gap: 8px; width: 100% }
+  .channels button, .contact .channels button { flex-direction: column; flex: 1; font-size: 13px; padding: 12px 2px; gap: 6px }
+  .help .wrap { padding: 38px 0 }
+  .help p { font-size: 16px }
+  .help h2 { font-size: 40px }
+  .drawer-top { padding-block: 12px }
+  .drawer-top h2 { font-size: 27px }
+  .bag-line { gap: 10px }
+  .bag-line img { width: 65px; height: 65px }
+}
