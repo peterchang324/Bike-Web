@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Copy, MessageCircleMore, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
-import { contacts, store, money, variantLabel } from './data'
+import { contacts, store, money, guidePart, variantLabel } from './data'
 
 function Facebook() {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -36,7 +36,7 @@ export function Help({ contact }) {
 }
 
 export function lineInfo({ product, variant, guide, choice }) {
-  if (guide) return { name: choice, detail: guide.name, photo: guide.photo }
+  if (guide) return { name: choice, detail: guide.name, photo: guidePart(choice).photo }
   return {
     name: product.name, photo: variant.image || product.images[0],
     detail: [variantLabel(variant), variant.sku, money(variant.price)].filter(Boolean).join(' · '),
@@ -63,10 +63,10 @@ function destination(key, text) {
   return 'sms:+' + number + separator + 'body=' + message
 }
 
-export function Contact({ items, query, channel }) {
+export function Contact({ items, query, channel, bikeModels = '' }) {
   const [selected, setSelected] = useState(channel || 'whatsapp')
   const [message, setMessage] = useState(() => compose(items, query))
-  const [bike, setBike] = useState('')
+  const [bike, setBike] = useState(bikeModels)
   const [status, setStatus] = useState('')
   const text = message.trim() + (bike.trim() ? '\nMy bike: ' + bike.trim() : '')
   const href = destination(selected, text)
@@ -133,30 +133,5 @@ export function Bag({ items, changeQuantity, contact, shop }) {
       <button className="solid" onClick={contact}>Request a quote <ArrowRight size={19}/></button>
       <button className="outline" onClick={shop}>Continue shopping</button>
     </div>
-  </>
-}
-
-export function About({ contact }) {
-  return <div className="about">
-    <img className="banner" src="/trail.webp" alt="Rider on an electric dirt bike on a wooded trail"/>
-    <p>At König E-Bike Parts, we help riders find the right parts for their electric bikes, from a replacement set of brake pads to a new suspension setup.</p>
-    <p>Looking for a specific fit? Send us your bike’s make, model, and year, along with the part you’re replacing.</p>
-    <button className="solid" onClick={contact}>Contact Us <ArrowUpRight size={19}/></button>
-  </div>
-}
-
-export function FAQ({ contact }) {
-  const questions = [
-    ['How do I check if a part fits?', 'Send us your bike’s make, model, and year. Include the part number or a photo of the original part in your conversation if you can.'],
-    ['How do I request a quote?', 'Add the parts you’re interested in to your bag. Choose “Request a quote” to prepare a message with your list. You can review quantities and add your bike details before sending.'],
-    ['Where can I find current prices?', 'Visit the original store for current listings or request a quote for your setup. All prices shown here are in US dollars.'],
-    ['How can I check shipping costs?', 'Include your ZIP code and the parts you need in your message so we can check shipping options.'],
-  ]
-  return <>
-    {questions.map(([question, answer]) => <details key={question}>
-      <summary>{question}<Plus size={18}/></summary>
-      <p>{answer}</p>
-    </details>)}
-    <button className="solid" onClick={contact}>Contact Us <ArrowUpRight size={19}/></button>
   </>
 }

@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, X } from 'lucide-react'
 import { Header, Hero, Categories, Footer } from './Showroom'
 import { Catalog, PartSearch, FitGuide, ProductDetails } from './Parts'
-import { About, FAQ, Help, Bag, Contact } from './Inquiries'
+import { Help, Bag, Contact } from './Inquiries'
+import { BrandStory, FitmentFinder, Questions } from './Editorial'
 import { catalogGroups, firstVariant, guides } from './data'
 import './shop.css'
+import './editorial.css'
 
 const titles = {
-  about: 'About Us', faq: 'FAQ', search: 'Search Parts', browse: 'All Parts',
-  contact: 'Contact Us', bag: 'Your Bag', product: 'Part Details',
+  search: 'Search Parts', browse: 'All Parts',
+  contact: 'Contact Us', bag: 'Your Bag', product: 'Part Details', guide: 'Fitment Guide',
 }
 
 function Drawer({ panel, close, back, children }) {
@@ -26,13 +28,14 @@ function Drawer({ panel, close, back, children }) {
     target.focus({preventScroll: true})
   }, [panel])
 
-  return <dialog ref={dialog} aria-labelledby="drawer-title" onCancel={close} onClick={event => {
+  const wide = panel.type === 'guide' || panel.type === 'product'
+  return <dialog ref={dialog} className={wide ? 'parts-dialog' : undefined} aria-labelledby="drawer-title" onCancel={close} onClick={event => {
     if (event.target === dialog.current) close()
   }}>
     <div className="drawer">
       <div className="drawer-top">
         {back && <button className="icon" aria-label="Back" onClick={back}><ArrowLeft/></button>}
-        <h2 id="drawer-title">{panel.guide?.name ?? titles[panel.type]}</h2>
+        <h2 id="drawer-title">{titles[panel.type]}</h2>
         <button className="icon close" aria-label="Close" onClick={close}><X/></button>
       </div>
       <div className="drawer-body" key={panel.type}>{children}</div>
@@ -98,8 +101,8 @@ export default function App() {
   function inspect(product, initialVariant = firstVariant(product)) {
     open('product', { product, initialVariant })
   }
-  function showGuide(guide, initialChoice) {
-    open('guide', { guide, initialChoice })
+  function showGuide(guide, initialChoice, bike) {
+    open('guide', { guide, initialChoice, bike })
   }
   function shop(name) {
     if (!products.length) {
@@ -117,44 +120,47 @@ export default function App() {
       .filter(row => row.quantity > 0))
   }
 
-  function add({ product, variant, guide, choice }) {
+  function add({ product, variant, guide, choice, bike }) {
     const entry = guide ? { guideName: guide.name, choice } : { productId: product.id, variantId: variant.id }
     const key = JSON.stringify(entry)
-    if (bag.some(row => row.key === key)) changeQuantity(key, 1)
-    else setBag(rows => [...rows, { ...entry, key, quantity: 1 }])
+    setBag(rows => rows.some(row => row.key === key)
+      ? rows.map(row => row.key === key ? { ...row, quantity: row.quantity + 1, bike: bike || row.bike } : row)
+      : [...rows, { ...entry, key, quantity: 1, bike }])
     setHistory([{type:'bag'}])
   }
 
   function panelContent() {
     switch (panel.type) {
-      case 'about': return <About contact={() => contact()}/>
-      case 'faq': return <FAQ contact={() => contact()}/>
       case 'browse':
       case 'search':
         return <PartSearch products={products} inspect={inspect} showGuide={showGuide}
           autoFocus={panel.type === 'search'} ask={query => open('contact', { query })}/>
       case 'guide':
-        return <FitGuide guide={panel.guide} initialChoice={panel.initialChoice}
+        return <FitGuide guide={panel.guide} initialChoice={panel.initialChoice} bike={panel.bike}
           add={add} ask={item => open('contact', { item })}/>
       case 'product':
         return <ProductDetails product={panel.product} initialVariant={panel.initialVariant} add={add} ask={item => open('contact', { item })}/>
       case 'bag':
         return <Bag items={items} changeQuantity={changeQuantity} contact={() => contact()} shop={() => shop('')}/>
       case 'contact':
-        return <Contact items={panel.item ? [panel.item] : items} query={panel.query} channel={panel.channel}/>
+        return <Contact items={panel.item ? [panel.item] : items} query={panel.query} channel={panel.channel}
+          bikeModels={[...new Set((panel.item ? [panel.item] : items).map(item => item.bike).filter(Boolean))].join(' / ')}/>
     }
   }
 
   return <div id="home">
     <Header open={open} count={count} groups={groups} shop={shop}/>
     <main>
-      <Hero open={open}/>
+      <Hero/>
       <Categories groups={groups} shop={shop}/>
       {products.length > 0 && <Catalog products={products} groups={groups}
         category={category} setCategory={setCategory} inspect={inspect}/>}
+      <FitmentFinder showGuide={showGuide}/>
+      <BrandStory/>
+      <Questions/>
       <Help contact={contact}/>
     </main>
-    <Footer open={open}/>
+    <Footer/>
     {panel && <Drawer panel={panel} close={close}
       back={history.length > 1 ? () => setHistory(previous => {
         const stack = previous.slice(0, -1)

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Menu, Search, ShoppingBag, X,
+  ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Menu, Pause, Play, Search, ShoppingBag, X,
 } from 'lucide-react'
 
 export function Logo() {
@@ -40,8 +40,9 @@ export function Header({ open, count, groups, shop }) {
   }
 
   const links = <>
-    <button onClick={() => select(() => open('about'))}>About Us</button>
-    <button onClick={() => select(() => open('faq'))}>FAQ</button>
+    <a href="#fitment" onClick={() => setMenu(null)}>Fitment Guide</a>
+    <a href="#story" onClick={() => setMenu(null)}>Our Story</a>
+    <a href="#faq" onClick={() => setMenu(null)}>FAQ</a>
   </>
   const shopLinks = <>
     <button onClick={() => select(() => shop(''))}>All Parts <ArrowUpRight size={18}/></button>
@@ -51,9 +52,8 @@ export function Header({ open, count, groups, shop }) {
     <div className="wrap header-inner">
       <Logo/>
       <nav aria-label="Main navigation">
-        <a href="#home" className="current" onClick={() => setMenu(null)}>Home</a>
         <div className="shop-menu">
-          <button aria-expanded={menu === 'shop'} onClick={() => setMenu(menu === 'shop' ? null : 'shop')}>
+          <button className="current" aria-expanded={menu === 'shop'} onClick={() => setMenu(menu === 'shop' ? null : 'shop')}>
             Shop Parts <ChevronDown size={17}/>
           </button>
           {menu === 'shop' && <div className="flyout">{shopLinks}</div>}
@@ -80,15 +80,52 @@ export function Header({ open, count, groups, shop }) {
 }
 
 const slides = [
-  { photo: '/rider.webp', line: 'Power up', accent: 'your ride.', copy: 'Premium e-bike parts and upgrades for riders who demand more.', action: 'Shop Parts' },
-  { photo: '/detail.webp', line: 'Dial in', accent: 'your build.', copy: 'Explore the parts that shape how your bike handles the trail.', action: 'Explore Parts' },
-  { photo: '/trail.webp', line: 'Find the', accent: 'right fit.', copy: 'Tell us what you ride. We’ll help you choose parts that fit your bike.', action: 'Contact Us' },
+  { photo: '/rider.webp', tab: 'Trail', line: 'Power up', accent: 'your ride.', copy: 'Find the parts that change how your electric dirt bike rides, stops, and handles.', action: 'Shop Parts', href: '#parts' },
+  { photo: '/detail.webp', tab: 'Workshop', line: 'Dial in', accent: 'your build.', copy: 'Explore suspension, brakes, wheels, and drivetrain parts for your next build.', action: 'Explore Parts', href: '#parts' },
+  { photo: '/trail.webp', tab: 'Find Your Fit', line: 'Find the', accent: 'right fit.', copy: 'See what to measure on your bike before choosing a replacement or an upgrade.', action: 'Fitment Guide', href: '#fitment' },
 ]
+const slideDuration = 6500
 
-export function Hero({ open }) {
+export function Hero() {
   const [index, setIndex] = useState(0)
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [visible, setVisible] = useState(true)
+  const section = useRef(null)
   const touch = useRef(null)
   const slide = slides[index]
+  const rotating = playing && visible
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const changeMotion = event => {
+      if (event.matches) setPlaying(false)
+    }
+    media.addEventListener('change', changeMotion)
+    return () => media.removeEventListener('change', changeMotion)
+  }, [])
+
+  useEffect(() => {
+    let onScreen = true
+    const update = () => setVisible(onScreen && !document.hidden)
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      update()
+    }, { threshold: 0.2 })
+    observer.observe(section.current)
+    document.addEventListener('visibilitychange', update)
+    update()
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!rotating) return
+    const timer = setTimeout(() => setIndex((index + 1) % slides.length), slideDuration)
+    return () => clearTimeout(timer)
+  }, [index, rotating])
+
   function move(step) {
     setIndex(current => (current + step + slides.length) % slides.length)
   }
@@ -101,29 +138,41 @@ export function Hero({ open }) {
     }
     touch.current = null
   }
-  return <section aria-label="Featured e-bike upgrades" aria-roledescription="carousel" className="hero"
-    onTouchStart={event => {touch.current = event.touches[0]}} onTouchEnd={swipe}>
+  return <section ref={section} aria-label="Featured e-bike upgrades" aria-roledescription="carousel" className="hero"
+    onFocus={event => {
+      if (event.target.matches(':focus-visible') && !event.target.closest('.rotation')) setPlaying(false)
+    }}
+    onTouchStart={event => {touch.current = event.touches[0]}} onTouchEnd={swipe}
+    onTouchCancel={() => {touch.current = null}}>
     <div className="hero-art">
       {slides.map((item, i) => <img key={item.photo} alt="" src={item.photo}
         fetchPriority={i === 0 ? 'high' : 'low'} className={index === i ? 'active' : ''} />)}
     </div>
     <div className="wrap hero-inner">
-      <div aria-live="polite" className="hero-copy">
+      <div aria-live={rotating ? 'off' : 'polite'} className="hero-copy">
         <div key={index} className="slide">
           <h1><span>{slide.line}</span><span>{slide.accent}</span></h1>
           <p>{slide.copy}</p>
         </div>
-        <button className="cta" onClick={() => index === 2 ? open('contact') : document.getElementById('parts').scrollIntoView()}>
-          {slide.action}<ArrowRight/>
-        </button>
+        <div className="hero-actions">
+          <a className="cta" href={slide.href}>{slide.action}<ArrowRight/></a>
+          {slide.href !== '#fitment' && <a className="link" href="#fitment">Explore the fitment guide <ArrowRight size={18}/></a>}
+        </div>
       </div>
       <div className="carousel-controls">
         <div className="pagination">
-          {slides.map((item, i) => <button key={item.photo} aria-label={'Show slide ' + (i + 1)}
-            aria-current={index === i} onClick={() => setIndex(i)}/>)}
-          <span>0{index + 1} <em>/</em> 03</span>
+          {slides.map((item, i) => <button key={item.photo} aria-label={'Show slide ' + (i + 1) + ': ' + item.tab}
+            aria-current={index === i} onClick={() => setIndex(i)}>
+            <span className="tab-number">0{i + 1}</span>
+            <span>{item.tab}</span>
+            <span className="tab-track">
+              {index === i && <i key={String(rotating)} className={rotating ? 'running' : ''} style={{animationDuration: slideDuration + 'ms'}}/>}
+            </span>
+          </button>)}
         </div>
         <div className="arrows">
+          <button className="rotation" aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+            onClick={() => setPlaying(value => !value)}>{playing ? <Pause size={17}/> : <Play size={17}/>}</button>
           <button aria-label="Previous slide" onClick={() => move(-1)}><ArrowLeft/></button>
           <button aria-label="Next slide" onClick={() => move(1)}><ArrowRight/></button>
         </div>
@@ -139,20 +188,23 @@ export function Categories({ groups, shop }) {
       <button className="link" onClick={() => shop('')}>View all parts <ArrowUpRight size={19}/></button>
     </div>
     <div className="tiles">
-      {groups.slice(0, 4).map(group => <button key={group.name} className="tile" onClick={() => shop(group.name)}>
-        <img src={group.photo} alt=""/>
-        <span>{group.name}</span><ArrowUpRight/>
-      </button>)}
+      {groups.map(group => <div key={group.name}>
+        <button className="tile" onClick={() => shop(group.name)}>
+          <img src={group.photo} alt="" loading="lazy"/>
+          <span>{group.name}</span><ArrowUpRight/>
+        </button>
+        {group.choices && <p className="category-caption">{group.choices.slice(0, 3).join(' · ')}</p>}
+      </div>)}
     </div>
   </section>
 }
 
-export function Footer({ open }) {
+export function Footer() {
   return <footer>
     <div className="wrap">
       <Logo/>
-      <button onClick={() => open('about')}>About Us</button>
-      <button onClick={() => open('faq')}>FAQ</button>
+      <a href="#story">Our Story</a>
+      <a href="#faq">FAQ</a>
       <small>© {new Date().getFullYear()} KÖNIG E-Bike Parts. All rights reserved.</small>
     </div>
   </footer>

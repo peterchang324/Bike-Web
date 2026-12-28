@@ -1,0 +1,145 @@
+.shop-menu > .current:after { transform: scaleX(1) }
+.flyout.mobile > a { display: block; border-top: 1px solid #eee; font-weight: 650 }
+
+.hero-actions { display: flex; gap: 22px; flex-wrap: wrap; align-items: center }
+.hero-actions .cta, .story .link, .questions .link { display: inline-flex; align-items: center; gap: 10px }
+.hero-actions .link { display: inline-flex; align-items: center; line-height: 1.25; border-color: #fff8; transition: border-color .25s }
+.hero-actions .link:hover { color: #fff; border-color: #fff }
+.hero::after { content: ''; position: absolute; inset: 68% 0 0; background: linear-gradient(transparent, #080808e6); z-index: -1 }
+.carousel-controls { gap: 30px; bottom: clamp(18px, 2.4vw, 48px) }
+.pagination { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; max-width: 980px }
+.pagination button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  justify-content: start;
+  align-content: center;
+  gap: 8px;
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+  border-right: 1px solid #ffffff42;
+  padding: 3px clamp(8px, 1.45vw, 24px);
+  text-align: left;
+  text-transform: uppercase;
+  font: italic 400 clamp(15px, 1.6vw, 24px)/1.2 var(--display);
+  color: #eee;
+}
+.pagination button:first-child { padding-left: 2px }
+.pagination button:last-child { border: 0 }
+.pagination button:after { display: none }
+.pagination span { margin: 0 }
+.pagination .tab-number { color: #cfcfcf }
+.pagination [aria-current=true] .tab-number { color: #ff464e }
+.pagination .tab-track { display: block; grid-column: span 2; width: 100%; height: 3px; background: #ffffff45; border-radius: 3px }
+.tab-track i { display: block; width: 100%; height: 100%; background: var(--red); border-radius: inherit; transform-origin: left }
+.tab-track .running { animation: slide-progress linear both }
+@keyframes slide-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.carousel-controls .arrows { gap: 8px }
+.carousel-controls .arrows svg { width: 20px; height: 20px }
+
+.categories .tile { width: 100% }
+.category-caption { margin: 12px 0 0; color: #585858; font-size: 14px; line-height: 1.4 }
+section[id] { scroll-margin-top: 24px }
+
+.finder { background: #f5f3f0; overflow: hidden; border-block: 1px solid #e5e1db }
+.finder-inner { display: grid; grid-template-columns: .94fr 1.06fr; column-gap: clamp(35px, 6vw, 100px); align-items: stretch }
+.finder-copy { padding: clamp(34px, 5vw, 86px) 0 }
+.finder-copy .title { padding-right: 1.5em; margin-bottom: 20px }
+.finder-copy > p, .story-copy > p { font-size: clamp(16px, 1.2vw, 19px); line-height: 1.55; max-width: 48ch }
+.finder form { display: grid; row-gap: 12px; margin-top: 22px }
+.finder label { display: grid; grid-template-columns: minmax(106px, 28%) 1fr; align-items: center; column-gap: 12px; font-size: 14px; font-weight: 700 }
+.finder input, .finder select { width: 100%; min-width: 0; background: #fff; border: 1px solid #a29d95; border-radius: 4px; padding: 12px; font-size: 15px; font-weight: 500; color: #171717 }
+.finder select { appearance: none; padding-right: 36px }
+.select-field { position: relative }
+.select-field svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none }
+.finder .cta { justify-self: start; margin-top: 9px; font-size: clamp(16px, 1.45vw, 22px) }
+.finder-photo {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  margin: 0 calc(-1 * var(--gutter)) 0 0;
+  min-height: 350px;
+  color: #fff;
+  border-left: 5px solid var(--red);
+  background: #141416;
+}
+.finder-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: contain; padding: 6% 9% 64px; animation: rise .42s var(--ease) }
+.finder-photo figcaption, .guide-figure figcaption {
+  position: absolute;
+  display: grid;
+  gap: 4px;
+  right: var(--gutter);
+  bottom: 24px;
+  text-align: right;
+}
+.finder-photo figcaption strong { font: italic 400 clamp(23px, 2.3vw, 37px)/1.15 var(--display); text-transform: uppercase }
+.finder-photo figcaption span, .guide-figure figcaption { color: #ddd; font-size: 13px }
+
+.story { display: grid; grid-template-columns: 1.03fr 1fr; background: #121212; color: #fff }
+.story-image { width: 100%; height: 100%; min-height: 355px; object-fit: cover; object-position: 58% 50% }
+.story-copy { padding: clamp(34px, 5vw, 84px) var(--gutter); border-left: 4px solid var(--red); align-self: center }
+.story-copy .title { margin-bottom: 16px }
+.story-copy .story-lead { font-size: clamp(20px, 1.7vw, 27px); font-weight: 750; color: #fff }
+.story-copy p + p { margin-top: 12px; color: #d8d8d8 }
+.story-copy .link { margin-top: 20px }
+.story-copy .link:hover { color: #fff }
+
+.questions { display: grid; grid-template-columns: 1fr 2.25fr; gap: clamp(18px, 5vw, 94px); padding-block: clamp(36px, 5vw, 80px) }
+.questions > div > p { margin-top: 10px; line-height: 1.5 }
+.questions .link { margin-top: 12px }
+.faq-list details { padding-block: 15px }
+.faq-list details:first-child { padding-top: 0 }
+.faq-list summary { font-size: clamp(16px, 1.35vw, 20px) }
+.faq-list details p { max-width: 74ch; line-height: 1.6 }
+
+.parts-dialog { width: min(100%, 1020px) }
+.parts-dialog .product-detail, .parts-dialog .guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4vw, 52px); align-items: start }
+.gallery .photo img, .guide-figure img { animation: image-in .34s ease-out }
+@keyframes image-in { from { opacity: .48 } to { opacity: 1 } }
+.guide-figure { position: relative; margin: 0; border-radius: 6px; overflow: hidden; background: #141416; min-height: 235px }
+.guide-figure img { width: 100%; aspect-ratio: 1.15; object-fit: contain; padding: 12px 12px 40px }
+.guide-figure figcaption { right: 14px; bottom: 14px }
+.listing-info h2 { font-size: clamp(31px, 3vw, 47px); margin-block: 10px; line-height: 1.15 }
+.listing-info h3 { font-size: 22px; letter-spacing: .01em; margin-block: 22px 10px }
+.listing-info .listing-category { font-size: 13px; text-transform: uppercase; font-weight: 800; letter-spacing: .12em; color: #9f1017 }
+.guide .listing-info > label { margin-block: 12px 19px }
+.listing-table { margin-block: 16px 0 }
+.listing-table > div { border-top: 1px solid #ddd; padding: 11px 0; display: grid; grid-template-columns: 1fr 1.65fr; gap: 12px; font-size: 14px; line-height: 1.5 }
+.listing-table dt { font-weight: 750 }
+.listing-table dd { margin: 0; color: #404040 }
+.listing-description { border-top: 1px solid #ddd }
+@media(max-width: 1050px) {
+  .header-inner nav { gap: 16px }
+  .hero-actions { gap: 16px }
+}
+@media(max-width: 890px) {
+  .finder-inner { column-gap: 25px }
+  .finder label { grid-template-columns: 1fr; row-gap: 5px }
+  .finder-copy .title { font-size: clamp(30px, 4.2vw, 42px) }
+  .hero-inner { padding-bottom: 34px }
+}
+@media(max-width: 660px) {
+  .hero-inner { padding-bottom: 98px }
+  .hero-copy .slide p { min-height: 42px }
+  .hero-actions { gap: 5px 12px }
+  .hero-actions .link { padding-inline: 4px; white-space: nowrap; font-size: 12px }
+  .hero-actions .link svg { width: 13px }
+  .carousel-controls { bottom: 20px; gap: 11px }
+  .pagination { gap: 0 }
+  .pagination button { font-size: 12px; padding: 5px 6px; column-gap: 4px; min-height: 48px }
+  .pagination .tab-number { display: none }
+  .carousel-controls .arrows { gap: 5px }
+  .carousel-controls .arrows button { width: 32px; height: 32px }
+  .carousel-controls .arrows svg { width: 16px; height: 16px }
+  .category-caption { margin: 8px 0 9px; font-size: 12px }
+  .finder-inner, .story, .questions, .parts-dialog .product-detail, .parts-dialog .guide { grid-template-columns: minmax(0,1fr) }
+  .finder-photo { margin: 0 calc(-1 * var(--gutter)); border-left: 0; border-top: 3px solid var(--red); min-height: 270px }
+  .finder-photo img { padding-bottom: 55px }
+  .finder-copy .title { padding-right: 6vw }
+  .story-image { aspect-ratio: 1.45; min-height: 0 }
+  .story-copy { border-left: 0; border-top: 3px solid var(--red) }
+  .questions { gap: 24px }
+  .parts-dialog .guide-figure img { aspect-ratio: 1.7 }
+}

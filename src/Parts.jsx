@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Search, ShoppingBag } from 'lucide-react'
 import { Title } from './Showroom'
-import { firstVariant, guides, money, store, variantLabel } from './data'
+import { firstVariant, guidePart, guides, money, store, variantLabel } from './data'
 
 function Price({ variant }) {
   return <div className="price">
@@ -64,56 +64,79 @@ export function ProductDetails({ product, initialVariant, add, ask }) {
   const item = { product, variant }
   return <div className="product-detail">
     <div className="gallery">
-      <div className="photo"><img src={photo} alt={product.name}/></div>
+      <div className="photo"><img key={photo} src={photo} alt={product.name}/></div>
       {product.images.length > 1 && <div className="thumbnails">
         {product.images.map((src, index) => <button key={src} aria-label={'View photo ' + (index + 1)}
           aria-pressed={photo === src} onClick={() => setPhoto(src)}>
           <img alt="" src={src}/>
         </button>)}
       </div>}
+      {product.variants.length > 1 && <p className="fine">{variant.image
+        ? (photo === variant.image ? 'Shown for the selected option' : 'Product gallery photo')
+        : 'Product gallery photo. No separate photo is listed for this option.'}</p>}
     </div>
-    <h2>{product.name}</h2>
-    <Price variant={variant}/>
-    {(product.variants.length > 1 || variantLabel(variant)) && <label>Option
-      <select value={variant.id} onChange={event => {
-        const selected = product.variants.find(v => v.id === event.target.value)
-        setVariant(selected)
-        setPhoto(selected.image || product.images[0])
-      }}>
-        {product.variants.map(v => <option key={v.id} value={v.id}>
-          {v.title} · {money(v.price)}{v.available ? '' : ' · Sold out'}
-        </option>)}
-      </select>
-    </label>}
-    {variant.sku && <p className="fine">SKU {variant.sku}</p>}
-    <div className="actions">
-      <button disabled={!variant.available} className="solid" onClick={() => add(item)}>
-        {variant.available ? 'Add to Bag' : 'Sold out'} <ShoppingBag size={19}/>
-      </button>
-      <button className="outline" onClick={() => ask(item)}>Ask about this part <ArrowUpRight size={19}/></button>
+    <div className="listing-info">
+      <p className="listing-category">{product.category}</p>
+      <h2>{product.name}</h2>
+      <Price variant={variant}/>
+      {(product.variants.length > 1 || variantLabel(variant)) && <label><span id="product-option-label">Option</span>
+        <select aria-labelledby="product-option-label" value={variant.id} onChange={event => {
+          const selected = product.variants.find(v => v.id === event.target.value)
+          setVariant(selected)
+          setPhoto(selected.image || product.images[0])
+        }}>
+          {product.variants.map(v => <option key={v.id} value={v.id}>
+            {v.title} · {money(v.price)}{v.available ? '' : ' · Sold out'}
+          </option>)}
+        </select>
+      </label>}
+      <dl className="listing-table">
+        {variant.sku && <div><dt>SKU</dt><dd>{variant.sku}</dd></div>}
+        <div><dt>Availability</dt><dd>{variant.available ? 'Available' : 'Sold out'}</dd></div>
+      </dl>
+      <div className="actions">
+        <button disabled={!variant.available} className="solid" onClick={() => add(item)}>
+          {variant.available ? 'Add to Bag' : 'Sold out'} <ShoppingBag size={19}/>
+        </button>
+        <button className="outline" onClick={() => ask(item)}>Ask about this part <ArrowUpRight size={19}/></button>
+      </div>
+      {product.description && <div className="listing-description">
+        <h3>Product details</h3>
+        <p className="description">{product.description}</p>
+      </div>}
+      <a className="link" href={product.url} target="_blank" rel="noreferrer">View original listing <ArrowUpRight size={18}/></a>
     </div>
-    <p className="description">{product.description}</p>
-    <a className="link" href={product.url} target="_blank" rel="noreferrer">View original listing <ArrowUpRight size={18}/></a>
   </div>
 }
 
-export function FitGuide({ guide, add, ask, initialChoice }) {
+export function FitGuide({ guide, add, ask, initialChoice, bike }) {
   const [choice, setChoice] = useState(initialChoice ?? guide.choices[0])
-  const item = { guide, choice }
+  const item = { guide, choice, bike }
+  const part = guidePart(choice)
   return <div className="guide">
-    <img className="banner" src={guide.photo} alt=""/>
-    <p>{guide.tip}</p>
-    <fieldset>
-      <legend>Which part do you need?</legend>
-      <div className="options">
-        {guide.choices.map(name => <button key={name} aria-pressed={choice === name} onClick={() => setChoice(name)}>{name}</button>)}
+    <figure className="guide-figure">
+      <img key={choice} src={part.photo} alt={choice + ' illustration'}/>
+      <figcaption>Fitment illustration</figcaption>
+    </figure>
+    <div className="listing-info">
+      <p className="listing-category">{guide.name}</p>
+      <label><span id="guide-part-label">Part</span>
+        <select aria-labelledby="guide-part-label" value={choice} onChange={event => setChoice(event.target.value)}>
+          {guide.choices.map(name => <option key={name}>{name}</option>)}
+        </select>
+      </label>
+      <h2>{choice}</h2>
+      <p>{part.description}</p>
+      <h3>What to check on your bike</h3>
+      <dl className="listing-table">
+        {part.checks.map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}
+      </dl>
+      <div className="actions">
+        <button className="solid" onClick={() => ask(item)}>Ask for pricing <ArrowRight size={20}/></button>
+        <button className="outline" onClick={() => add(item)}>Add to Bag <ShoppingBag size={18}/></button>
       </div>
-    </fieldset>
-    <div className="actions">
-      <button className="solid" onClick={() => ask(item)}>Ask for pricing <ArrowRight size={20}/></button>
-      <button className="outline" onClick={() => add(item)}>Add to Bag <ShoppingBag size={18}/></button>
+      <a className="link" href={store} target="_blank" rel="noreferrer">Visit the original store <ArrowUpRight size={17}/></a>
     </div>
-    <a className="link" href={store} target="_blank" rel="noreferrer">Visit the original store <ArrowUpRight size={17}/></a>
   </div>
 }
 
@@ -146,7 +169,7 @@ export function PartSearch({ products, inspect, showGuide, ask, autoFocus }) {
         <ChevronRight/>
       </button>)}
       {topics.map(({guide,choice}) => <button key={choice} onClick={() => showGuide(guide, choice)}>
-        <img src={guide.photo} alt=""/>
+        <img src={guidePart(choice).photo} alt=""/>
         <span>{choice}<small>{guide.name}</small></span>
         <ChevronRight/>
       </button>)}
