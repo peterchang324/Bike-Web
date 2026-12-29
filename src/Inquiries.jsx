@@ -99,7 +99,7 @@ export function Contact({ items, query, channel, bikeModels = '' }) {
     </label>
     {!href && <p className="hint">{active.name} is currently unavailable. Copy your message and <a href={store} target="_blank" rel="noreferrer">visit konigebikeparts.com</a> to reach us.</p>}
     {href && selected !== 'email' && <p className="hint">Copy your message first, then paste it into {active.name}.</p>}
-    {href && selected === 'email' && <p className="hint">Opens your email app addressed to {contacts.email}. Add your ZIP code so we can quote shipping.</p>}
+    {href && selected === 'email' && <p className="hint">Opens your email app addressed to {contacts.email}. Standard shipping is free; add your ZIP so we can quote expedited options.</p>}
     <div className="actions">
       {href && <a href={href} className="solid" target={selected === 'email' ? undefined : '_blank'} rel="noreferrer">
         {selected === 'email' ? 'Send email' : 'Open ' + active.name} <ArrowUpRight size={19}/>
@@ -137,7 +137,7 @@ export function Bag({ items, changeQuantity, contact, shop }) {
       </div>
     })}
     {items.every(item => item.variant) && <div className="subtotal">Subtotal <span>{money(total / 100)} USD</span></div>}
-    <p className="hint">Send your list to confirm fit, availability, shipping and final pricing. Items marked From are starting prices for built-to-order parts.</p>
+    <p className="hint">Standard shipping from Taiwan is free (10–14 business days). Expedited EMS is free over $500. Send your list to confirm fit, availability and final pricing. Items marked From are starting prices for built-to-order parts.</p>
     <div className="actions">
       <button className="solid" onClick={contact}>Request a quote <ArrowRight size={19}/></button>
       <button className="outline" onClick={shop}>Continue shopping</button>

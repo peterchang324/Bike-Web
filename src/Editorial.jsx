@@ -60,7 +60,7 @@ export function BrandStory() {
       <Title>Our story</Title>
       <p className="story-lead">Generic bicycle parts do not fit fat-tire e-bikes. Ours are designed around them.</p>
       <p>A rear hub motor, a fixed bench seat and serious weight break the assumptions ordinary parts are built on. KONIG parts are designed for exactly those constraints — rotors that match the motor face, cranks short enough for a fixed seat, wheels built for motor torque — and made in Taiwan.</p>
-      <p>This is the US store. Prices are US prices; email us your bike model and ZIP and we will confirm fit, availability and shipping before you pay anything.</p>
+      <p>This is the US store. Prices are US prices; standard shipping from Taiwan is free on every order, and expedited shipping is free over $500. Email us your bike model and ZIP and we will confirm fit and availability before you pay anything.</p>
       <a className="link" href="#fitment">Explore the fitment guide <ArrowRight size={18}/></a>
     </div>
   </section>
@@ -68,9 +68,9 @@ export function BrandStory() {
 
 const commonQuestions = [
   ['How do I know which parts fit my bike?', 'Start with your bike’s make, model, and year. KONIG parts are fitted on SUPER73, COSWHEEL T20/CT20, CYBERCYCLE Rhino, SEIC Unimoke and similar fat-tire e-bikes. If anything is unclear, email us a photo of the part of your bike in question and we will confirm before you order.'],
-  ['How do I order?', 'Add the parts you want to your bag and select Request a quote. That opens an email to our team with your parts, quantities, bike model and ZIP. We reply with fit confirmation, availability, shipping and a payment link or invoice. Nothing is charged until you approve the quote.'],
+  ['How do I order?', 'Add the parts you want to your bag and select Request a quote. That opens an email to our team with your parts, quantities, bike model and ZIP. We reply with fit confirmation, availability, shipping options and a payment link or invoice. Nothing is charged until you approve the quote.'],
   ['Why are US prices different from Taiwan prices?', 'US prices include import, US-side support and fitment help in English. Custom wheelsets, rims and the DNM top crown are built to order, so those show starting prices and are quoted by spec and color.'],
-  ['How much is shipping, and how long does it take?', 'Include your ZIP code in your inquiry and we will quote shipping and lead time with your order confirmation. Built-to-order wheels take longer than stocked parts; we will tell you before you pay.'],
+  ['How much is shipping, and how long does it take?', 'Standard shipping from Taiwan is free on every order and takes about 10–14 business days. Expedited EMS takes about 4–5 business days and costs only the difference over standard shipping (from $19 for most parts, quoted exactly in your inquiry) — and expedited is free on orders over $500. Fastest DHL Express is available on request for the difference. Built-to-order wheels need build time on top of transit; we will tell you before you pay.'],
 ]
 
 export function Questions() {
