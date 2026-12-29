@@ -80,9 +80,9 @@ export function Header({ open, count, groups, shop }) {
 }
 
 const slides = [
-  { photo: '/rider.webp', tab: 'Trail', line: 'Power up', accent: 'your ride.', copy: 'Find the parts that change how your electric dirt bike rides, stops, and handles.', action: 'Shop Parts', href: '#parts' },
-  { photo: '/detail.webp', tab: 'Workshop', line: 'Dial in', accent: 'your build.', copy: 'Explore suspension, brakes, wheels, and drivetrain parts for your next build.', action: 'Explore Parts', href: '#parts' },
-  { photo: '/trail.webp', tab: 'Find Your Fit', line: 'Find the', accent: 'right fit.', copy: 'See what to measure on your bike before choosing a replacement or an upgrade.', action: 'Fitment Guide', href: '#fitment' },
+  { photo: '/rider.webp', tab: 'Trail', line: 'Power up', accent: 'your ride.', copy: 'Premium upgrade parts for fat-tire e-bikes — SUPER73, COSWHEEL, CYBERCYCLE Rhino and more. Designed around the hub motor, made in Taiwan.', action: 'Shop Parts', href: '#parts' },
+  { photo: '/detail.webp', tab: 'Workshop', line: 'Dial in', accent: 'your build.', copy: 'Floating rotors that bolt straight onto hub motors, 125mm short cranks, custom wheelsets and cockpit upgrades.', action: 'Explore Parts', href: '#parts' },
+  { photo: '/trail.webp', tab: 'Find Your Fit', line: 'Find the', accent: 'right fit.', copy: 'Fat-tire e-bikes are not ordinary bicycles. See what to check before you order — or email us your model and we will confirm fit.', action: 'Fitment Guide', href: '#fitment' },
 ]
 const slideDuration = 6500
 

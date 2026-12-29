@@ -1,1 +1,248 @@
-[]
+[
+  {
+    "id": "m2d2-floating-rotor",
+    "name": "M2D2 Floating Rotor 203mm",
+    "category": "Brakes",
+    "url": "https://konigebikeparts.com/parts/m2d2-floating-rotor/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-m2d2.webp"
+    ],
+    "description": "A 203mm floating rotor designed around the rear hub motor. Ordinary floating rotors do not line up with a hub motor's center bore and bolt seats, so they end up shimmed or machined on a lathe. The M2D's bore and bolt seats match the motor face directly — no shims, no lathe work — so both wheels can run the same rotor and the brakes feel the same front and rear.\n\nSpecs: 203mm diameter, 1.8mm thick. Floating construction: stainless braking surface, aluminum carrier.\n\nFits SUPER73 rear motors, BAFANG motors and most hub motors. Your caliper must line up with a 203mm rotor and some bikes need an adapter, so message us your model before ordering. Fitted on CYBERCYCLE Rhino, SEIC Unimoke and SEIC Minibike.\n\nUS price. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "m2d2",
+        "title": "Default Title",
+        "sku": "KONIG-M2D2",
+        "price": 129,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "m2d1-floating-rotor",
+    "name": "M2D1 Floating Rotor 203mm",
+    "category": "Brakes",
+    "url": "https://konigebikeparts.com/parts/m2d1-floating-rotor/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-m2d1.webp"
+    ],
+    "description": "Part of the M2D range: 203mm × 1.8mm floating rotor that bolts straight onto the rear hub motor without shims. A SUPER73 RX ships with 203mm front and 180mm rear rotors; with 203mm M2D rotors at both ends, the noise from the stock rotors went away.\n\nSpecs: 203mm diameter, 1.8mm thick. Floating construction: stainless braking surface, aluminum carrier.\n\nFits SUPER73 rear motors, BAFANG motors and most hub motors. Message us your model first so we can confirm M2D1 vs M2D2 and whether you need a caliper adapter. Fitted on SUPER73 RX and SEIC Unimoke.\n\nUS price. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "m2d1",
+        "title": "Default Title",
+        "sku": "KONIG-M2D1",
+        "price": 129,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "short-crank-52t",
+    "name": "52T / 125mm Short Crankset",
+    "category": "Drivetrain",
+    "url": "https://konigebikeparts.com/parts/short-crank-52t/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-crank.webp"
+    ],
+    "description": "Ordinary bicycle cranks are 170–175mm, but most fat-tire e-bikes have a fixed bench seat, so long cranks force your knees up high. At 125mm your knees bend less and the pedals clear the ground better in corners. Against a common 44T ring with a 16T sprocket, the 52T ring moves the ratio from about 2.75 to about 3.25 — roughly 18% more speed at the same cadence, so you stop spinning out.\n\nIn the box: crank arms, 52T chainring, chainring guard.\n\nTwo versions: square taper and torque sensor. The wrong one can damage the bottom bracket or sensor, so send us photos of your bottom bracket and crank before ordering. Fitted on COSWHEEL T20 / CT20 / CT20 Plus, CYBERCYCLE Rhino, SUPER73 and SEIC Unimoke.\n\nUS price. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "crank-square",
+        "title": "Square taper",
+        "sku": "KONIG-CRANK52-SQ",
+        "price": 239,
+        "available": true
+      },
+      {
+        "id": "crank-torque",
+        "title": "Torque sensor",
+        "sku": "KONIG-CRANK52-TS",
+        "price": 239,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "black-ti-chain-8s",
+    "name": "Black Titanium-Coated Chain (8-speed)",
+    "category": "Drivetrain",
+    "url": "https://konigebikeparts.com/parts/black-ti-chain-8s/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-chain.webp"
+    ],
+    "description": "An 8-speed chain with a black titanium coating. It blacks out the drivetrain and pairs with the 52T short crankset when you are tidying up the look — ask us about the crankset + chain bundle.\n\nFor 8-speed drivetrains. Length depends on your chainring and cassette and must be rechecked after fitting a larger ring, so tell us your setup in your inquiry.\n\nUS price. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "chain-8s",
+        "title": "Default Title",
+        "sku": "KONIG-CHAIN8-BK",
+        "price": 145,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "octagonal-folding-pedals",
+    "name": "Octagonal Folding Pedals",
+    "category": "Drivetrain",
+    "url": "https://konigebikeparts.com/parts/octagonal-folding-pedals/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-pedal.webp"
+    ],
+    "description": "Folding pedals with an octagonal body, sold as a pair. They fold away to take up less room when the bike is parked or transported.\n\nPedals must match your crank thread, so send us your model before ordering.\n\nUS price per pair. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "pedals",
+        "title": "Default Title",
+        "sku": "KONIG-PEDAL-OCT",
+        "price": 345,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "custom-wheelsets",
+    "name": "Custom Wheelsets 20\" / 24\"",
+    "category": "Wheels",
+    "url": "https://konigebikeparts.com/parts/wheelset/",
+    "images": [
+      "https://konigebikeparts.com/assets/photo/rhino-anodized-silver.webp"
+    ],
+    "description": "20\" and 24\" fat-tire wheelsets with rims, hubs, spokes and nipples all made in Taiwan. Radial and lateral runout is held within ±0.7mm and checked on dial gauges before a wheel leaves the stand.\n\nHubs: quick-release, thru-axle (for DNM upside-down forks), or FF150. Finish: anodized to keep the look of the metal, or paint for gradients, pearl and two-tone work. Spoke and nipple colors on request.\n\nStarting price shown; final price and lead time depend on size, hub, color and process. Send your bike model, tire width and fork in your inquiry for a quote. Fitted on CYBERCYCLE Rhino, SEIC Unimoke and X3000 Max.",
+    "variants": [
+      {
+        "id": "wheelset-20",
+        "title": "20\" fat tire",
+        "sku": "KONIG-WHEEL-20",
+        "price": 899,
+        "available": true,
+        "from": true
+      },
+      {
+        "id": "wheelset-24",
+        "title": "24\" fat tire",
+        "sku": "KONIG-WHEEL-24",
+        "price": 899,
+        "available": true,
+        "from": true
+      }
+    ]
+  },
+  {
+    "id": "custom-anodized-rims",
+    "name": "Custom Anodized Rims",
+    "category": "Wheels",
+    "url": "https://konigebikeparts.com/parts/anodised-rims/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-rim.webp"
+    ],
+    "description": "Rims anodized to match your bike, usually ordered together with a custom wheel build. Colors done so far include bright silver and one-off custom shades.\n\nStarting price per rim; final pricing depends on spec and color. Tell us your wheel size, tire width and hub in your inquiry. Fitted on CYBERCYCLE Rhino and SEIC Unimoke.",
+    "variants": [
+      {
+        "id": "rim",
+        "title": "Per rim",
+        "sku": "KONIG-RIM-ANO",
+        "price": 179,
+        "available": true,
+        "from": true
+      }
+    ]
+  },
+  {
+    "id": "high-rise-bar",
+    "name": "Alloy High-Rise Bar 730mm",
+    "category": "Cockpit",
+    "url": "https://konigebikeparts.com/parts/high-rise-bar/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-bar-high.webp"
+    ],
+    "description": "A U-shaped high-rise bar, 730mm wide, in 6061 aluminum, made in Taiwan. It lifts a low stock bar into a more upright position that is easier on the wrists over long rides, and is often fitted together with a new fork.\n\nCheck your stem clamp and whether brake, gear and electrical cables are long enough before swapping bars. Fitted on COSWHEEL T20 / CT20, CYBERCYCLE Rhino and SEIC Unimoke.\n\nUS price. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "bar-high",
+        "title": "Default Title",
+        "sku": "KONIG-BAR-HIGH",
+        "price": 189,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "low-rise-bar",
+    "name": "Alloy Low-Rise Bar 730mm",
+    "category": "Cockpit",
+    "url": "https://konigebikeparts.com/parts/low-rise-bar/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-bar-low.webp"
+    ],
+    "description": "The same 730mm width, 6061 aluminum and Taiwanese manufacture as the high-rise bar, with less rise and a flatter line. For builds that do not need extra height and simply want a cleaner bar than stock.\n\nCheck your stem clamp and cable lengths before swapping bars.\n\nUS price. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "bar-low",
+        "title": "Default Title",
+        "sku": "KONIG-BAR-LOW",
+        "price": 189,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "rhino-rear-fender",
+    "name": "Extended Rear Fender for the Rhino",
+    "category": "Chassis",
+    "url": "https://konigebikeparts.com/parts/rhino-rear-fender/",
+    "images": [
+      "https://konigebikeparts.com/assets/photo/fender-rhino.webp"
+    ],
+    "description": "The CYBERCYCLE Rhino's stock rear fender is short, so the rear wheel throws water up your back in the rain. This extended set uses the stock mounting holes with no drilling and comes with a pair of wide reinforced stays tooled specifically for it, so the longer tail stays steady instead of wobbling. Designed and made in Taiwan.\n\nFor the CYBERCYCLE Rhino only. Matte black; custom colors on request. In the box: extended fender ×1, wide reinforced stays ×2, M6 bolt sets ×2, M5 bolt sets ×4. Check tire clearance first if you run wider tires.\n\nUS price per set. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "fender-rhino",
+        "title": "Default Title",
+        "sku": "KONIG-FENDER-RHINO",
+        "price": 119,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "heavy-duty-kickstand",
+    "name": "Heavy-Duty Kickstand",
+    "category": "Chassis",
+    "url": "https://konigebikeparts.com/parts/heavy-duty-kickstand/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-kickstand.webp"
+    ],
+    "description": "Fat-tire e-bikes are heavy, and stock stands tend to wobble or sink. This thicker stand is more solid when parked, and its adjustable length lets you set a lean angle you can comfortably lift the bike from.\n\nMounting points vary by frame, so send us your model before ordering. Fitted on CYBERCYCLE Rhino and COSWHEEL T20.\n\nUS price. Shipping quoted by ZIP in your inquiry.",
+    "variants": [
+      {
+        "id": "kickstand",
+        "title": "Default Title",
+        "sku": "KONIG-STAND-HD",
+        "price": 129,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "dnm-top-crown",
+    "name": "One-Piece Top Crown for DNM Forks",
+    "category": "Chassis",
+    "url": "https://konigebikeparts.com/parts/dnm-top-crown/",
+    "images": [
+      "https://konigebikeparts.com/assets/parts/konig-dnm-crown.webp"
+    ],
+    "description": "A one-piece top crown made for DNM upside-down forks. It sits at the top of the fork and joins the two legs.\n\nFor DNM upside-down forks only. Starting price shown; compatibility and final pricing depend on your fork and bike, so tell us both in your inquiry.",
+    "variants": [
+      {
+        "id": "dnm-crown",
+        "title": "Default Title",
+        "sku": "KONIG-CROWN-DNM",
+        "price": 149,
+        "available": true,
+        "from": true
+      }
+    ]
+  }
+]

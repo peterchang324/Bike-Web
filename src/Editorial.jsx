@@ -58,19 +58,19 @@ export function BrandStory() {
     <img className="story-image" src="/workshop.webp" alt="Illustration of a technician measuring an e-bike suspension part" loading="lazy"/>
     <div className="story-copy">
       <Title>Our story</Title>
-      <p className="story-lead">Good upgrades start with the right fit.</p>
-      <p>KÖNIG E-Bike Parts focuses on the components that shape how an electric dirt bike rides. A brake service, a worn chain, and a new suspension setup all start with knowing what’s already on your bike.</p>
-      <p>Explore the fitment guide to see what to measure, or send us your bike’s details along with the parts on your list.</p>
+      <p className="story-lead">Generic bicycle parts do not fit fat-tire e-bikes. Ours are designed around them.</p>
+      <p>A rear hub motor, a fixed bench seat and serious weight break the assumptions ordinary parts are built on. KONIG parts are designed for exactly those constraints — rotors that match the motor face, cranks short enough for a fixed seat, wheels built for motor torque — and made in Taiwan.</p>
+      <p>This is the US store. Prices are US prices; email us your bike model and ZIP and we will confirm fit, availability and shipping before you pay anything.</p>
       <a className="link" href="#fitment">Explore the fitment guide <ArrowRight size={18}/></a>
     </div>
   </section>
 }
 
 const commonQuestions = [
-  ['How do I know which parts fit my bike?', 'Start with your bike’s make, model, and year. Use the fitment guide to find the measurements or markings to check on the original part. If anything is unclear, share the part number or a photo in your inquiry.'],
-  ['How do I request a quote?', 'Add the parts you’re considering to your bag and select Request a quote. Your message includes the parts and quantities, and you can add your bike details before sending.'],
-  ['Where can I see prices and availability?', 'Open a product and select the exact option you want. You can also check the original store or request a quote for your build. Listed prices are in US dollars.'],
-  ['How can I check shipping to my address?', 'Include your ZIP code and the parts you need in your inquiry so the store can confirm shipping options and costs.'],
+  ['How do I know which parts fit my bike?', 'Start with your bike’s make, model, and year. KONIG parts are fitted on SUPER73, COSWHEEL T20/CT20, CYBERCYCLE Rhino, SEIC Unimoke and similar fat-tire e-bikes. If anything is unclear, email us a photo of the part of your bike in question and we will confirm before you order.'],
+  ['How do I order?', 'Add the parts you want to your bag and select Request a quote. That opens an email to our team with your parts, quantities, bike model and ZIP. We reply with fit confirmation, availability, shipping and a payment link or invoice. Nothing is charged until you approve the quote.'],
+  ['Why are US prices different from Taiwan prices?', 'US prices include import, US-side support and fitment help in English. Custom wheelsets, rims and the DNM top crown are built to order, so those show starting prices and are quoted by spec and color.'],
+  ['How much is shipping, and how long does it take?', 'Include your ZIP code in your inquiry and we will quote shipping and lead time with your order confirmation. Built-to-order wheels take longer than stocked parts; we will tell you before you pay.'],
 ]
 
 export function Questions() {
@@ -78,7 +78,7 @@ export function Questions() {
     <div>
       <Title>FAQ</Title>
       <p>Parts, fitment, and quotes.</p>
-      <a className="link" href={store} target="_blank" rel="noreferrer">Visit the original store <ArrowRight size={16}/></a>
+      <a className="link" href={store} target="_blank" rel="noreferrer">Visit konigebikeparts.com <ArrowRight size={16}/></a>
     </div>
     <div className="faq-list">
       {commonQuestions.map(([question, answer]) => <details key={question}>

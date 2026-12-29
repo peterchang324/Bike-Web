@@ -5,7 +5,7 @@ import { firstVariant, guidePart, guides, money, store, variantLabel } from './d
 
 function Price({ variant }) {
   return <div className="price">
-    {money(variant.price)} USD
+    {variant.from ? 'From ' : ''}{money(variant.price)} USD
     {variant.compareAt > variant.price && <del>{money(variant.compareAt)}</del>}
   </div>
 }
@@ -86,7 +86,7 @@ export function ProductDetails({ product, initialVariant, add, ask }) {
           setPhoto(selected.image || product.images[0])
         }}>
           {product.variants.map(v => <option key={v.id} value={v.id}>
-            {v.title} · {money(v.price)}{v.available ? '' : ' · Sold out'}
+            {v.title} · {v.from ? 'From ' : ''}{money(v.price)}{v.available ? '' : ' · Sold out'}
           </option>)}
         </select>
       </label>}
@@ -102,9 +102,9 @@ export function ProductDetails({ product, initialVariant, add, ask }) {
       </div>
       {product.description && <div className="listing-description">
         <h3>Product details</h3>
-        <p className="description">{product.description}</p>
+        <p className="description" style={{whiteSpace: 'pre-line'}}>{product.description}</p>
       </div>}
-      <a className="link" href={product.url} target="_blank" rel="noreferrer">View original listing <ArrowUpRight size={18}/></a>
+      <a className="link" href={product.url} target="_blank" rel="noreferrer">View on konigebikeparts.com <ArrowUpRight size={18}/></a>
     </div>
   </div>
 }
@@ -135,7 +135,7 @@ export function FitGuide({ guide, add, ask, initialChoice, bike }) {
         <button className="solid" onClick={() => ask(item)}>Ask for pricing <ArrowRight size={20}/></button>
         <button className="outline" onClick={() => add(item)}>Add to Bag <ShoppingBag size={18}/></button>
       </div>
-      <a className="link" href={store} target="_blank" rel="noreferrer">Visit the original store <ArrowUpRight size={17}/></a>
+      <a className="link" href={store} target="_blank" rel="noreferrer">Visit konigebikeparts.com <ArrowUpRight size={17}/></a>
     </div>
   </div>
 }
@@ -161,11 +161,11 @@ export function PartSearch({ products, inspect, showGuide, ask, autoFocus }) {
     <label className="search-field"><Search size={22}/>
       <input type="search" autoFocus={autoFocus} aria-label="Search parts" value={query} placeholder="Search parts" onChange={e => setQuery(e.target.value)}/>
     </label>
-    {!products.length && <p className="hint">Choose a part to ask about fit and pricing, or <a href={store} target="_blank" rel="noreferrer">visit the original store</a>.</p>}
+    {!products.length && <p className="hint">Choose a part to ask about fit and pricing, or <a href={store} target="_blank" rel="noreferrer">visit konigebikeparts.com</a>.</p>}
     <div className="results">
       {results.map(({product, variant}) => <button key={product.id + ':' + variant.id} onClick={() => inspect(product, variant)}>
         <img src={variant.image || product.images[0]} alt="" loading="lazy"/>
-        <span>{product.name}<small>{[variantLabel(variant), money(variant.price), variant.available ? product.category : 'Sold out'].filter(Boolean).join(' · ')}</small></span>
+        <span>{product.name}<small>{[variantLabel(variant), (variant.from ? 'From ' : '') + money(variant.price), variant.available ? product.category : 'Sold out'].filter(Boolean).join(' · ')}</small></span>
         <ChevronRight/>
       </button>)}
       {topics.map(({guide,choice}) => <button key={choice} onClick={() => showGuide(guide, choice)}>

@@ -1,10 +1,16 @@
 import { useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, Copy, MessageCircleMore, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Copy, Mail, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { contacts, store, money, guidePart, variantLabel } from './data'
 
 function Facebook() {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M24 12.07A12 12 0 1 0 10.12 24v-8.44H7.08v-3.49h3.04V9.41c0-3.03 1.8-4.7 4.53-4.7 1.32 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.33l-.53 3.49h-2.8V24A12.04 12.04 0 0 0 24 12.07"/>
+  </svg>
+}
+
+function Instagram() {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
   </svg>
 }
 
@@ -15,9 +21,9 @@ function WhatsApp() {
 }
 
 const channels = [
+  { key: 'email', name: 'Email', Icon: Mail },
+  { key: 'instagram', name: 'Instagram', Icon: Instagram },
   { key: 'facebook', name: 'Facebook', Icon: Facebook },
-  { key: 'whatsapp', name: 'WhatsApp', Icon: WhatsApp },
-  { key: 'sms', name: 'Text Us', Icon: MessageCircleMore },
 ]
 
 function Channels({ selected, choose }) {
@@ -29,7 +35,7 @@ function Channels({ selected, choose }) {
 export function Help({ contact }) {
   return <section className="help">
     <div className="wrap">
-      <div><h2>Need help?</h2><p>Ask us about fit, pricing, or availability.</p></div>
+      <div><h2>Need help?</h2><p>Email us about fit, pricing, or availability — a real person on the KONIG team replies. Or message us on Instagram / Facebook.</p></div>
       <Channels choose={contact}/>
     </div>
   </section>
@@ -39,14 +45,14 @@ export function lineInfo({ product, variant, guide, choice }) {
   if (guide) return { name: choice, detail: guide.name, photo: guidePart(choice).photo }
   return {
     name: product.name, photo: variant.image || product.images[0],
-    detail: [variantLabel(variant), variant.sku, money(variant.price)].filter(Boolean).join(' · '),
+    detail: [variantLabel(variant), variant.sku, (variant.from ? 'From ' : '') + money(variant.price)].filter(Boolean).join(' · '),
   }
 }
 
 function compose(items, query) {
   if (query) return 'Hi König! Could you help me find ' + query + ' for my bike?'
   if (!items.length) return 'Hi König! I have a question about e-bike parts.'
-  return 'Hi König! Could you confirm fit, availability and pricing for these parts?\n' +
+  return 'Hi KONIG! Could you confirm fit, availability and pricing (including shipping to my ZIP) for these parts?\n' +
     items.map(item => {
       const {name, detail} = lineInfo(item)
       return (item.quantity || 1) + ' × ' + name + ' (' + detail + ')'
@@ -55,20 +61,19 @@ function compose(items, query) {
 
 function destination(key, text) {
   if (!contacts[key]) return ''
-  if (key === 'facebook') return contacts.facebook
-  const number = contacts[key].replace(/\D/g, '')
-  const message = encodeURIComponent(text)
-  if (key === 'whatsapp') return 'https://wa.me/' + number + '?text=' + message
-  const separator = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?'
-  return 'sms:+' + number + separator + 'body=' + message
+  if (key === 'email') {
+    return 'mailto:' + contacts.email + '?subject=' + encodeURIComponent('KONIG parts inquiry') + '&body=' + encodeURIComponent(text)
+  }
+  return contacts[key]
 }
 
 export function Contact({ items, query, channel, bikeModels = '' }) {
-  const [selected, setSelected] = useState(channel || 'whatsapp')
+  const [selected, setSelected] = useState(channel || 'email')
   const [message, setMessage] = useState(() => compose(items, query))
   const [bike, setBike] = useState(bikeModels)
+  const [zip, setZip] = useState('')
   const [status, setStatus] = useState('')
-  const text = message.trim() + (bike.trim() ? '\nMy bike: ' + bike.trim() : '')
+  const text = message.trim() + (bike.trim() ? '\nMy bike: ' + bike.trim() : '') + (zip.trim() ? '\nShip to ZIP: ' + zip.trim() : '')
   const href = destination(selected, text)
   const active = channels.find(channel => channel.key === selected)
 
@@ -86,14 +91,18 @@ export function Contact({ items, query, channel, bikeModels = '' }) {
     <label>Your bike (optional)
       <input value={bike} onChange={e => {setBike(e.target.value); setStatus('')}} placeholder="Make, model and year"/>
     </label>
+    <label>ZIP code (for shipping quote)
+      <input value={zip} onChange={e => {setZip(e.target.value); setStatus('')}} placeholder="e.g. 02134" inputMode="numeric" maxLength={10}/>
+    </label>
     <label>Message
       <textarea rows={5} value={message} onChange={e => {setMessage(e.target.value); setStatus('')}}/>
     </label>
-    {!href && <p className="hint">{selected === 'sms' ? 'Text messaging' : active.name} is currently unavailable. Copy your message and <a href={store} target="_blank" rel="noreferrer">visit the original store</a> to reach us.</p>}
-    {href && selected === 'facebook' && <p className="hint">Copy your message, then paste it into Facebook Messenger.</p>}
+    {!href && <p className="hint">{active.name} is currently unavailable. Copy your message and <a href={store} target="_blank" rel="noreferrer">visit konigebikeparts.com</a> to reach us.</p>}
+    {href && selected !== 'email' && <p className="hint">Copy your message first, then paste it into {active.name}.</p>}
+    {href && selected === 'email' && <p className="hint">Opens your email app addressed to {contacts.email}. Add your ZIP code so we can quote shipping.</p>}
     <div className="actions">
-      {href && <a href={href} className="solid" target={selected === 'sms' ? undefined : '_blank'} rel="noreferrer">
-        {selected === 'sms' ? 'Open Messages' : 'Open ' + active.name} <ArrowUpRight size={19}/>
+      {href && <a href={href} className="solid" target={selected === 'email' ? undefined : '_blank'} rel="noreferrer">
+        {selected === 'email' ? 'Send email' : 'Open ' + active.name} <ArrowUpRight size={19}/>
       </a>}
       <button className={href ? 'outline' : 'solid'} onClick={copy} disabled={!text}>
         {status === 'Copied' ? <><Check size={18}/>Copied</> : <><Copy size={18}/>Copy message</>}
@@ -128,7 +137,7 @@ export function Bag({ items, changeQuantity, contact, shop }) {
       </div>
     })}
     {items.every(item => item.variant) && <div className="subtotal">Subtotal <span>{money(total / 100)} USD</span></div>}
-    <p className="hint">Send your list to confirm fit, availability, and final pricing.</p>
+    <p className="hint">Send your list to confirm fit, availability, shipping and final pricing. Items marked From are starting prices for built-to-order parts.</p>
     <div className="actions">
       <button className="solid" onClick={contact}>Request a quote <ArrowRight size={19}/></button>
       <button className="outline" onClick={shop}>Continue shopping</button>
