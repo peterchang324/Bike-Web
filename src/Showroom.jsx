@@ -205,6 +205,7 @@ export function Footer() {
       <Logo/>
       <a href="#story">Our Story</a>
       <a href="#faq">FAQ</a>
+      <a href="/blog/">Guides</a>
       <small>© {new Date().getFullYear()} KÖNIG E-Bike Parts. All rights reserved.</small>
     </div>
   </footer>

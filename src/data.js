@@ -3,7 +3,7 @@ export const store = 'https://konigebikeparts.com/'
 // Public destinations for customer inquiries. Use international numbers with country code.
 export const contacts = {
   email: 'mochi324@muse.ai',
-  instagram: 'https://www.instagram.com/konig_ebikeparts/',
+  instagram: 'https://www.instagram.com/konigebikeparts.usa/',
   facebook: 'https://www.facebook.com/share/1B6D8aAExJ/?mibextid=wwXIfr',
 }
 
